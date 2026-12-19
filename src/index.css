@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 紙とインクをイメージした、彩度を抑えた配色 */
+@theme {
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-sub: var(--sub);
+  --color-line: var(--line);
+  --color-moss: var(--moss);
+  --color-moss-soft: var(--moss-soft);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-indigo: var(--indigo);
+  --color-indigo-soft: var(--indigo-soft);
+}
+
+:root {
+  --paper: #f4f0e6;
+  --card: #fbf8f1;
+  --ink: #2d2b26;
+  --sub: #6d675b;
+  --line: #ddd5c4;
+  --moss: #56694b;
+  --moss-soft: #e4e8d9;
+  --clay: #9c5a3c;
+  --clay-soft: #f0e0d3;
+  --indigo: #44577a;
+  --indigo-soft: #e0e4ec;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"],
+.dark {
+  --paper: #1e1d1a;
+  --card: #262521;
+  --ink: #e4ded1;
+  --sub: #a59e8f;
+  --line: #3b3832;
+  --moss: #9fb38f;
+  --moss-soft: #2f3529;
+  --clay: #d39a7c;
+  --clay-soft: #3a2c24;
+  --indigo: #9fb0cf;
+  --indigo-soft: #2a2f3a;
+  color-scheme: dark;
+}
+
+/* 「昼の色」を選んだときは、表示環境の夜設定より優先する */
+:root.light {
+  --paper: #f4f0e6;
+  --card: #fbf8f1;
+  --ink: #2d2b26;
+  --sub: #6d675b;
+  --line: #ddd5c4;
+  --moss: #56694b;
+  --moss-soft: #e4e8d9;
+  --clay: #9c5a3c;
+  --clay-soft: #f0e0d3;
+  --indigo: #44577a;
+  --indigo-soft: #e0e4ec;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--moss-soft);
+}
+
+/* 細い罫線の下線リンク */
+.link-quiet {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.link-quiet:hover {
+  text-decoration-color: currentColor;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
